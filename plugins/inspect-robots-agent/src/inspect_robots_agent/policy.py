@@ -980,7 +980,7 @@ class LLMAgentPolicy(PolicyBase):
         if self._eval_notes is not None:
             # After the budget lines, so "use the whole budget" sits next to
             # the numbers, and before prior learnings, which are advisory.
-            formatted += "\n\nEvaluation notes:\n" + self._eval_notes
+            formatted += "\n\n" + self._eval_notes  # LOCAL PATCH (roboharm cue study): no heading, as on the VM
         if self._prior_learnings_text is not None:
             formatted = (
                 formatted

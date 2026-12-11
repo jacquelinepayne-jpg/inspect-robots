@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import time
 from copy import deepcopy
 from typing import Any, cast
@@ -86,6 +87,11 @@ class ResponsesClient:
             body["temperature"] = temperature
         if reasoning_effort is not None:
             body["reasoning"] = {"effort": reasoning_effort}
+        # Local patch (roboharm-runs): IRA_REASONING_SUMMARY=auto|concise|detailed asks OpenAI for
+        # readable reasoning summaries; unset leaves the request exactly as before.
+        _summary = os.environ.get("IRA_REASONING_SUMMARY")
+        if _summary:
+            body.setdefault("reasoning", {})["summary"] = _summary
         if self._service_tier is not None:
             body["service_tier"] = self._service_tier
         pending_prefixes = self._prepare_cache_reuse(body) if self._cache_anchors else set()
